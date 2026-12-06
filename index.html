@@ -103,6 +103,7 @@ const L={
 de:{hull:'Rumpf',fuel:'Sprit',thr:'Gas',bombs:'Bomben',rockets:'Raketen',speed:'Tempo',alt:'Höhe',targets:'Ziele',planes:'Flugzeuge',score:'Punkte',pause:'Pause',
  tThrDn:'Gas −',tThrUp:'Gas +',tBomb:'Bombe',tRocket:'Rakete',
  loadErr:'three.js konnte nicht geladen werden. Bitte Internetverbindung prüfen und die Seite neu laden.',
+ glErr:'Dieses Spiel benötigt WebGL, aber dein Browser konnte keinen WebGL-Kontext erstellen. Bitte Hardwarebeschleunigung in den Browser-Einstellungen aktivieren, Grafiktreiber aktualisieren oder einen anderen Browser verwenden.',
  soundOff:'Ton aus',soundOn:'Ton an',hitDead:'Schwer getroffen! Maschine verloren.',
  crashed:n=>n>0?'Abgestürzt! Noch '+n+(n===1?' Flugzeug':' Flugzeuge'):'Abgestürzt!',
  serviced:'Aufgetankt, repariert und nachgeladen. Bereit zum Start.',edge:'Rand des Einsatzgebiets: umkehren!',touchdown:'Aufgesetzt! Gas wegnehmen zum Bremsen.',
@@ -120,6 +121,7 @@ de:{hull:'Rumpf',fuel:'Sprit',thr:'Gas',bombs:'Bomben',rockets:'Raketen',speed:'
 en:{hull:'Hull',fuel:'Fuel',thr:'Power',bombs:'Bombs',rockets:'Rockets',speed:'Speed',alt:'Alt',targets:'Targets',planes:'Planes',score:'Score',pause:'Pause',
  tThrDn:'Power −',tThrUp:'Power +',tBomb:'Bomb',tRocket:'Rocket',
  loadErr:'three.js could not be loaded. Please check your internet connection and reload the page.',
+ glErr:'This game needs WebGL, but your browser could not create a WebGL context. Please enable hardware acceleration in your browser settings, update your graphics drivers or try another browser.',
  soundOff:'Sound off',soundOn:'Sound on',hitDead:'Badly hit! Aircraft lost.',
  crashed:n=>n>0?'Crashed! '+n+(n===1?' plane':' planes')+' left':'Crashed!',
  serviced:'Refuelled, repaired and rearmed. Ready for take-off.',edge:'Edge of the mission area: turn back!',touchdown:'Touchdown! Cut the power to brake.',
@@ -203,7 +205,9 @@ function persist(){try{localStorage.setItem('sturmfalke.v1',JSON.stringify(save)
 
 /* ---------- Renderer und Szene ---------- */
 const canvas=$('c');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});}
+catch(e){$('loadmsg').textContent=T('glErr');throw e;}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
