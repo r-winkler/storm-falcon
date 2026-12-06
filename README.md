@@ -2,7 +2,7 @@
 
 Trägerflieger über den Koralleninseln – ein 3D-Arcade-Flugspiel im Browser.
 
-**▶ [Jetzt spielen](https://r-winkler.github.io/storm-falcon/Storm%20Falcon.html)**
+**▶ [Jetzt spielen](https://r-winkler.github.io/storm-falcon/)**
 
 ## Das Spiel
 
@@ -36,6 +36,6 @@ Auf Touch-Geräten gibt es Bildschirmtasten.
 
 ## Technik
 
-Das ganze Spiel steckt in einer einzigen Datei, `Storm Falcon.html`. Gerendert wird mit [three.js](https://threejs.org/), das beim Start von einem CDN geladen wird – eine Internetverbindung ist deshalb nötig. Die Sprache (Deutsch/Englisch) richtet sich nach dem Browser; Fortschritt und Bestwerte werden lokal im Browser gespeichert.
+Das ganze Spiel steckt in einer einzigen Datei, `index.html`. Gerendert wird mit [three.js](https://threejs.org/), das beim Start von einem CDN geladen wird – eine Internetverbindung ist deshalb nötig. Die Sprache (Deutsch/Englisch) richtet sich nach dem Browser; Fortschritt und Bestwerte werden lokal im Browser gespeichert.
 
-Lokal spielen: `Storm Falcon.html` im Browser öffnen.
+Lokal spielen: `index.html` im Browser öffnen.
