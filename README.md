@@ -18,6 +18,15 @@ Fünf Missionen werden nacheinander freigeschaltet:
 
 Unterwegs warten Flak, Bunker, Radartürme, Versorgungsboote und Abfangjäger. Sprit, Bomben und Raketen sind begrenzt – wer zu lange draussen bleibt, muss im Gleitflug zurück zum Träger.
 
+## Auf dem Handy installieren
+
+Das Spiel ist eine installierbare Web-App (PWA). Dazu den Spiel-Link im Browser öffnen und:
+
+- **Android (Chrome):** Menü ⋮ → «App installieren» bzw. «Zum Startbildschirm hinzufügen»
+- **iPhone/iPad (Safari):** Teilen-Symbol → «Zum Home-Bildschirm»
+
+Danach startet Storm Falcon im Vollbild und läuft nach dem ersten Laden auch offline.
+
 ## Steuerung
 
 | Taste | Aktion |
@@ -36,6 +45,6 @@ Auf Touch-Geräten gibt es Bildschirmtasten.
 
 ## Technik
 
-Das ganze Spiel steckt in einer einzigen Datei, `index.html`. Gerendert wird mit [three.js](https://threejs.org/), das beim Start von einem CDN geladen wird – eine Internetverbindung ist deshalb nötig. Die Sprache (Deutsch/Englisch) richtet sich nach dem Browser; Fortschritt und Bestwerte werden lokal im Browser gespeichert.
+Das ganze Spiel steckt in einer einzigen Datei, `index.html`. Gerendert wird mit [three.js](https://threejs.org/), das von einem CDN geladen wird. `manifest.webmanifest`, `sw.js` und `icons/` machen daraus eine installierbare Web-App; der Service Worker speichert Spiel und three.js für den Offline-Betrieb. Die Sprache (Deutsch/Englisch) richtet sich nach dem Browser; Fortschritt und Bestwerte werden lokal im Browser gespeichert.
 
 Lokal spielen: `index.html` im Browser öffnen.

@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Storm Falcon</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d2233">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Storm Falcon">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <style>
 :root{--ink:#f4efe2;--accent:#ff7a3c;--good:#7fd98a;--warn:#ffd24a;--bad:#ff5a4a;--panel:rgba(9,24,38,.66);--line:rgba(244,239,226,.2)}
 *{box-sizing:border-box}
@@ -90,6 +98,7 @@ button.main:hover{background:#ff9360}
 
 <div id="overlay"><div class="card" id="card"><h1>Storm <em>Falcon</em></h1><p id="loadmsg">Loading …</p></div></div>
 
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 <script type="module">
 const $=id=>document.getElementById(id);
 let THREE;
